@@ -1,5 +1,3 @@
-I cannot generate a downloadable `.md` file directly for you to save, but I can provide the exact, raw text block here so you can easily copy and paste it into a file named `README.md` in your project folder. 📁
-
 ```markdown
 # Custom Multi-Threaded IP Sweeper & Port Scanner
 
