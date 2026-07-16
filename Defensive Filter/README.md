@@ -1,4 +1,3 @@
-Here is a clean, comprehensive `README.md` file for your defensive network filter project. You can copy this code block directly into a new text file named `README.md` in your project folder. 📁
 
 ```markdown
 # Simple Python Network Sniffer & Defensive Filter 🛡️
