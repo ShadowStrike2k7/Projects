@@ -1,0 +1,14 @@
+{
+    "manifest_version": 3,
+    "name": "Phishing Detector",
+    "version": "1.0",
+    "description": "Detects phishing websites",
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "permissions":["tabs"],
+    "web_accessible_resources": [{
+        "resources": ["safe_domains.json"],
+        "matches": ["<all_urls>"]
+    }]
+}

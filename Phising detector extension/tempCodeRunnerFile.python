@@ -1,0 +1,44 @@
+import csv
+import json
+import os
+
+def filter_top_domains():
+    # 📁 Get file paths from the user
+    input_path = input("Enter the path to your Tranco CSV file: ").strip()
+    output_path = input("Enter the path where you want to save the JSON file (e.g., safe_domains.json): ").strip()
+    
+    # 🔢 Define how many top domains you want to keep
+    row_limit = 50000
+    safe_domains = []
+    
+    if not os.path.exists(input_path):
+        print(f"❌ Error: The file at {input_path} does not exist.")
+        return
+
+    print(f"⏳ Processing the top {row_limit} domains...")
+    
+    try:
+        with open(input_path, mode='r', encoding='utf-8') as csv_file:
+            reader = csv.reader(csv_file)
+            for row in reader:
+                # Tranco format is: rank,domain
+                if len(row) >= 2:
+                    rank = int(row[0])
+                    domain = row[1].strip()
+                    safe_domains.append(domain)
+                    
+                    # Stop once we hit our limit
+                    if rank >= row_limit:
+                        break
+                        
+        # 💾 Save the extracted domains to a JSON file
+        with open(output_path, mode='w', encoding='utf-8') as json_file:
+            json.dump(safe_domains, json_file, indent=2)
+            
+        print(f"✅ Success! Saved {len(safe_domains)} domains to {output_path}")
+        
+    except Exception as e:
+        print(f"❌ An error occurred: {e}")
+
+if __name__ == "__main__":
+    filter_top_domains()
